@@ -1,0 +1,274 @@
+/* ============================================
+   Design Moderne - React + TypeScript Project
+   ============================================ */
+
+/* Variables CSS pour le thème */
+:root {
+  --primary-color: #6c5ce7;
+  --primary-light: #a29bfe;
+  --primary-dark: #5649c0;
+  --secondary-color: #00cec9;
+  --accent-color: #fd79a8;
+  --text-color: #2d3436;
+  --text-light: #f5f6fa;
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset et base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+/* Conteneur principal */
+.App {
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* En-tête */
+.App-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Titre principal */
+.App-header h1 {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -1px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+/* Sous-titres */
+.App-header h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.App-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+/* Cartes de composants */
+.App-header section {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 600px;
+  margin: 1rem 0;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.App-header section:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-5px);
+}
+
+/* Animation pour les sections */
+.App-header section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.App-header section:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.App-header section:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+/* Style pour Greeting */
+.Greeting {
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+  font-weight: 500;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(0, 206, 201, 0.1));
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  transition: var(--transition);
+}
+
+.Greeting:hover {
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.2), rgba(0, 206, 201, 0.2));
+  transform: scale(1.02);
+}
+
+/* Style pour Counter */
+.Counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.Counter p {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  background: rgba(0, 206, 201, 0.15);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  transition: var(--transition);
+}
+
+.Counter p:hover {
+  background: rgba(0, 206, 201, 0.25);
+  transform: scale(1.05);
+}
+
+/* Boutons */
+button {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: var(--text-light);
+  border: none;
+  padding: 0.85rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.3);
+}
+
+/* Effet de pulsation pour le compteur */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.Counter p.pulse {
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* Animations d'entrée */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .App-header h2 {
+    font-size: 1.4rem;
+  }
+  
+  .App-header section {
+    width: 95%;
+    padding: 1.5rem;
+  }
+  
+  .Counter p {
+    font-size: 1.7rem;
+    padding: 0.8rem 1.5rem;
+  }
+  
+  button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-header h1 {
+    font-size: 2rem;
+  }
+  
+  .App-header {
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+  
+  .App-header section {
+    margin: 0.5rem 0;
+  }
+}
